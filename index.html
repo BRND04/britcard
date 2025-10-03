@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>BritCard Mobile Proposal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple scrollbar styling for a cleaner look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .editable {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .editable:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+        }
+        .editable-input {
+            width: 100%;
+            border: 1px solid #3946a6;
+            border-radius: 4px;
+            padding: 2px 4px;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+            color: inherit;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- App Container -->
+    <div id="app-container" class="w-full max-w-md mx-auto h-screen bg-white shadow-lg flex flex-col overflow-hidden">
+        
+        <!-- Screen Container for swiping -->
+        <div id="screen-container" class="flex w-full h-full transition-transform duration-300 ease-in-out">
+
+            <!-- Screen 1: BritCard Identity -->
+            <div id="screen1" class="w-full flex-shrink-0 flex flex-col h-full">
+                <!-- Header -->
+                <header class="bg-indigo-600 text-white p-5 flex items-center justify-center space-x-4">
+                    <svg class="w-14 h-9" viewBox="0 0 60 30"><clipPath id="s-a-1"><path d="m0 0v30h60v-30z"/></clipPath><clipPath id="s-b-1"><path d="m30 15 30 15v-30l-30 15zm0 0-30 15v-30l30 15z"/></clipPath><g clip-path="url(#s-a-1)"><path d="m0 0v30h60v-30z" fill="#012169"/><path d="m0 0 60 30m0-30-60 30" stroke="#fff" stroke-width="6"/><path d="m0 0 60 30m0-30-60 30" clip-path="url(#s-b-1)" stroke="#c8102e" stroke-width="4"/><path d="m30 0v30m-30-15h60" stroke="#fff" stroke-width="10"/><path d="m30 0v30m-30-15h60" stroke="#c8102e" stroke-width="6"/></g></svg>
+                    <h1 class="text-2xl font-bold">BritCard</h1>
+                </header>
+
+                <!-- Main Content -->
+                <main class="flex-grow p-6 bg-gray-50 flex flex-col items-center overflow-y-auto no-scrollbar">
+                    <!-- Profile Picture -->
+                    <div class="w-1/2 mb-6">
+                        <img id="main-pfp" src="https://placehold.co/300x300/2d3748/ffffff?text=JW&font=inter" alt="Profile Picture" class="rounded-full w-full aspect-square object-cover border-4 border-white shadow-lg editable">
+                        <input type="file" id="main-pfp-input" class="hidden" accept="image/*">
+                    </div>
+
+                    <!-- Name -->
+                    <div class="grid grid-cols-2 gap-4 w-full mb-8 text-center">
+                        <div>
+                            <p class="text-sm text-gray-500">First name</p>
+                            <p id="main-first-name" class="text-4xl font-semibold text-gray-800 editable px-2 py-1">James</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Last name</p>
+                            <p id="main-last-name" class="text-4xl font-semibold text-gray-800 editable px-2 py-1">Williams</p>
+                        </div>
+                    </div>
+
+                    <!-- Status Cards -->
+                    <div class="space-y-6 w-full">
+                        <div class="bg-white rounded-xl p-6 flex items-center space-x-6 shadow-md">
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-lg text-gray-500">Right to work</p>
+                                <p class="text-2xl font-bold text-gray-800">Permanent</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 flex items-center space-x-6 shadow-md">
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-lg text-gray-500">Right to rent</p>
+                                <p class="text-2xl font-bold text-gray-800">Permanent</p>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                
+                <!-- Footer Buttons -->
+                <footer class="p-4 bg-gray-50 border-t border-gray-200">
+                    <div class="flex justify-center items-center h-full space-x-4">
+                        <button class="flex-1 bg-[#3946a6] text-white py-3 rounded-full font-semibold hover:bg-[#2f3a8a] transition">Share Identity</button>
+                        <button class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-full font-semibold hover:bg-gray-300 transition">Regenerate</button>
+                    </div>
+                </footer>
+            </div>
+
+            <!-- Screen 2: BritCard Wallet -->
+            <div id="screen2" class="w-full flex-shrink-0 flex flex-col h-full">
+                <!-- Header -->
+                <header class="bg-indigo-600 text-white p-5 flex items-center justify-center space-x-4">
+                    <svg class="w-14 h-9" viewBox="0 0 60 30"><clipPath id="s-a-2"><path d="m0 0v30h60v-30z"/></clipPath><clipPath id="s-b-2"><path d="m30 15 30 15v-30l-30 15zm0 0-30 15v-30l30 15z"/></clipPath><g clip-path="url(#s-a-2)"><path d="m0 0v30h60v-30z" fill="#012169"/><path d="m0 0 60 30m0-30-60 30" stroke="#fff" stroke-width="6"/><path d="m0 0 60 30m0-30-60 30" clip-path="url(#s-b-2)" stroke="#c8102e" stroke-width="4"/><path d="m30 0v30m-30-15h60" stroke="#fff" stroke-width="10"/><path d="m30 0v30m-30-15h60" stroke="#c8102e" stroke-width="6"/></g></svg>
+                    <h1 class="text-2xl font-bold">BritCard Wallet</h1>
+                </header>
+
+                <!-- Main Content -->
+                <main class="flex-grow p-6 bg-gray-50 space-y-6 overflow-y-auto no-scrollbar">
+                    <div class="bg-white rounded-xl p-6 flex items-center space-x-6 shadow-md">
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-lg text-gray-500">Right to work</p>
+                            <p class="text-2xl font-bold text-gray-800">Permanent</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 shadow-md">
+                        <div class="flex items-center space-x-6">
+                           <div class="bg-green-100 p-3 rounded-full">
+                                <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-lg text-gray-500">Proof of age</p>
+                                <p class="text-2xl font-bold text-gray-800">Over 18</p>
+                            </div>
+                        </div>
+                        <button class="mt-4 w-full bg-[#3946a6] text-white py-3 rounded-full font-semibold hover:bg-[#2f3a8a] transition">Share my age</button>
+                    </div>
+
+                    <!-- Driving Licence Card -->
+                    <div class="bg-pink-100 border border-pink-200 rounded-xl p-4 space-y-4 shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-10 h-6" viewBox="0 0 60 30"><clipPath id="s-a-3"><path d="m0 0v30h60v-30z"/></clipPath><clipPath id="s-b-3"><path d="m30 15 30 15v-30l-30 15zm0 0-30 15v-30l30 15z"/></clipPath><g clip-path="url(#s-a-3)"><path d="m0 0v30h60v-30z" fill="#012169"/><path d="m0 0 60 30m0-30-60 30" stroke="#fff" stroke-width="6"/><path d="m0 0 60 30m0-30-60 30" clip-path="url(#s-b-3)" stroke="#c8102e" stroke-width="4"/><path d="m30 0v30m-30-15h60" stroke="#fff" stroke-width="10"/><path d="m30 0v30m-30-15h60" stroke="#c8102e" stroke-width="6"/></g></svg>
+                            <h2 class="font-bold text-indigo-900">UK Driving Licence</h2>
+                        </div>
+                        <div class="flex items-end space-x-4">
+                            <div class="w-20 h-24 rounded-md overflow-hidden border-2 border-white">
+                                <img id="licence-pfp" src="https://placehold.co/200x200/2d3748/ffffff?text=JW&font=inter" alt="Licence Photo" class="w-full h-full object-cover editable">
+                                <input type="file" id="licence-pfp-input" class="hidden" accept="image/*">
+                            </div>
+                            <div class="flex-grow">
+                                 <p class="text-xs text-gray-600">Licence number</p>
+                                 <p id="licence-number" class="font-mono text-sm font-semibold text-gray-900 editable p-1">WILLI128976S83405</p>
+                            </div>
+                        </div>
+                         <div class="grid grid-cols-3 gap-2 text-xs">
+                             <div>
+                                 <p class="text-gray-600">First name</p>
+                                 <p id="licence-first-name" class="font-semibold text-gray-900 editable p-1">James</p>
+                             </div>
+                             <div>
+                                 <p class="text-gray-600">Last name</p>
+                                 <p id="licence-last-name" class="font-semibold text-gray-900 editable p-1">Williams</p>
+                             </div>
+                             <div>
+                                 <p class="text-gray-600">Expiry</p>
+                                 <p id="licence-expiry" class="font-semibold text-gray-900 editable p-1">22.05.2035</p>
+                             </div>
+                         </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+        
+        <!-- Pagination Dots -->
+        <div id="pagination" class="absolute bottom-24 left-0 right-0 flex justify-center items-center space-x-2">
+            <span class="dot active w-2 h-2 bg-blue-600 rounded-full"></span>
+            <span class="dot w-2 h-2 bg-gray-300 rounded-full"></span>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- SWIPE LOGIC ---
+        const screenContainer = document.getElementById('screen-container');
+        const screen1 = document.getElementById('screen1');
+        const dots = document.querySelectorAll('#pagination .dot');
+
+        let isDragging = false;
+        let startX = 0;
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+        let currentIndex = 0;
+        let screenWidth = screen1.clientWidth;
+
+        const updatePagination = () => {
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active', 'bg-blue-600');
+                    dot.classList.remove('bg-gray-300');
+                } else {
+                    dot.classList.remove('active', 'bg-blue-600');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        };
+        
+        const setPositionByIndex = () => {
+            currentTranslate = currentIndex * -screenWidth;
+            prevTranslate = currentTranslate;
+            screenContainer.style.transform = `translateX(${currentTranslate}px)`;
+        };
+
+        const getPositionX = (event) => {
+            return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+        };
+
+        const dragStart = (event) => {
+            isDragging = true;
+            startX = getPositionX(event);
+            screenContainer.classList.remove('transition-transform', 'duration-300', 'ease-in-out');
+        };
+
+        const dragging = (event) => {
+            if (isDragging) {
+                const currentPosition = getPositionX(event);
+                const moveX = currentPosition - startX;
+                currentTranslate = prevTranslate + moveX;
+                screenContainer.style.transform = `translateX(${currentTranslate}px)`;
+            }
+        };
+
+        const dragEnd = () => {
+            isDragging = false;
+            screenContainer.classList.add('transition-transform', 'duration-300', 'ease-in-out');
+            const movedBy = currentTranslate - prevTranslate;
+
+            if (movedBy < -50 && currentIndex < 1) currentIndex += 1;
+            if (movedBy > 50 && currentIndex > 0) currentIndex -= 1;
+
+            setPositionByIndex();
+            updatePagination();
+        };
+
+        screenContainer.addEventListener('touchstart', dragStart);
+        screenContainer.addEventListener('touchmove', dragging);
+        screenContainer.addEventListener('touchend', dragEnd);
+        screenContainer.addEventListener('mousedown', dragStart);
+        screenContainer.addEventListener('mousemove', dragging);
+        screenContainer.addEventListener('mouseup', dragEnd);
+        screenContainer.addEventListener('mouseleave', () => { if (isDragging) dragEnd(); });
+        window.addEventListener('resize', () => {
+            screenWidth = screen1.clientWidth;
+            setPositionByIndex();
+        });
+
+        // --- EDITING LOGIC ---
+        const setupImageEdit = (imgId, inputId) => {
+            const imgElement = document.getElementById(imgId);
+            const inputElement = document.getElementById(inputId);
+            
+            imgElement.addEventListener('click', () => inputElement.click());
+            
+            inputElement.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        imgElement.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        };
+
+        const setupTextEdit = (elementId) => {
+            const element = document.getElementById(elementId);
+            
+            element.addEventListener('click', () => {
+                const currentValue = element.textContent;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = currentValue;
+                input.className = 'editable-input';
+                
+                element.replaceWith(input);
+                input.focus();
+                
+                const saveChanges = () => {
+                    element.textContent = input.value;
+                    input.replaceWith(element);
+                };
+                
+                input.addEventListener('blur', saveChanges);
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        input.blur();
+                    }
+                });
+            });
+        };
+
+        // Setup all editable elements
+        setupImageEdit('main-pfp', 'main-pfp-input');
+        setupImageEdit('licence-pfp', 'licence-pfp-input');
+        
+        setupTextEdit('main-first-name');
+        setupTextEdit('main-last-name');
+        setupTextEdit('licence-number');
+        setupTextEdit('licence-first-name');
+        setupTextEdit('licence-last-name');
+        setupTextEdit('licence-expiry');
+    });
+</script>
+
+</body>
+</html>
